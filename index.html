@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Engineering Portfolio</title>
+<style>
+  :root { --ink:#17202a; --muted:#5b6673; --line:#e3e7ec; --accent:#1d5fa7; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom:1px solid var(--line); padding:16px 0; }
+  nav a { color:var(--ink); text-decoration:none; margin-right:24px; font-weight:500; }
+  header { padding:80px 0 56px; }
+  h1 { font-size:2.6rem; margin:0 0 8px; line-height:1.15; }
+  h2 { font-size:1.4rem; margin:0 0 20px; }
+  h3 { margin:0 0 6px; }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:560px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:24px; margin-bottom:20px; }
+  .tag { display:inline-block; font-size:.8rem; background:#eef3f9; color:var(--accent); padding:2px 10px; border-radius:99px; margin:0 6px 6px 0; }
+  a { color:var(--accent); }
+  footer { padding:32px 0; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+  <header>
+    <h1>Your Name</h1>
+    <p class="lead">Your field or program. One sentence about what you like to build.</p>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Write 3 or 4 sentences: who you are, what you're learning or working on, and what kind of opportunities you're looking for.</p>
+    <p><span class="tag">Skill 1</span><span class="tag">Skill 2</span><span class="tag">Skill 3</span></p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="card">
+      <h3>6DOF Robotic Arm (in progress)</h3>
+      <p>A six-axis robot arm. Add why you're building it, what you did yourself, one problem you solved, and a photo or video.</p>
+      <span class="tag">ESP32</span><span class="tag">PCA9685</span>
+    </article>
+    <article class="card">
+      <h3>Project name</h3>
+      <p>What it does, your role, and the result.</p>
+      <span class="tag">Tool</span>
+    </article>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:you@example.com">you@example.com</a></p>
+    <p><a href="https://github.com/yourusername">GitHub</a> · <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a></p>
+  </section>
+
+  <footer>© Your Name</footer>
+</div>
+</body>
+</html>
