@@ -5,19 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keerthihan Yogeswaran | Engineering Portfolio</title>
 <style>
-:root { --bg:#0c1117; --panel:#141c26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243142; --accent:#3ddc97; }
+  :root { --bg:#0c1117; --panel:#141c26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243142; --accent:#3ddc97; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; color:var(--ink); background-color:var(--bg);
     background-image:linear-gradient(rgba(79,216,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,255,.05) 1px,transparent 1px); background-size:32px 32px; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
-  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 0; z-index:1; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  nav { position:sticky; top:0; background:rgba(5,9,18,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:14px 0; z-index:10; }
   nav a { display:inline-block; color:var(--muted); text-decoration:none; margin-right:22px; font-family:ui-monospace,Consolas,monospace; font-size:.9rem; }
   nav a:hover { color:var(--accent); }
-  header { padding:96px 0 72px; animation:rise .8s ease both; }
-  h1 { font-size:clamp(2.2rem,7vw,3.8rem); line-height:1.1; margin:0 0 16px; }
-  .lead { font-size:1.2rem; color:var(--muted); max-width:560px; }
-  .btn { display:inline-block; margin:16px 12px 0 0; padding:10px 22px; border-radius:8px; border:1px solid var(--accent); text-decoration:none; font-weight:600; }
+
+  /* Two-column landing page hero */
+  header.hero {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:48px;
+    min-height:calc(100vh - 110px);
+    padding:48px 0;
+    animation:rise .8s ease both;
+  }
+  .hero-text { flex:1 1 52%; }
+  .hero-image { flex:1 1 48%; display:flex; justify-content:center; align-items:flex-end; }
+  .hero-image img {
+    width:100%;
+    max-width:380px;
+    height:auto;
+    display:block;
+    filter:drop-shadow(0 0 28px rgba(79,216,255,.32));
+  }
+
+  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.1; margin:0 0 16px; }
+  .lead { font-size:1.2rem; color:var(--muted); max-width:520px; margin:0 0 18px; }
+  .about-text { color:var(--ink); max-width:520px; margin:0 0 24px; }
+  .btn { display:inline-block; margin:8px 12px 0 0; padding:10px 22px; border-radius:8px; border:1px solid var(--accent); text-decoration:none; font-weight:600; }
   .btn.solid { background:var(--accent); color:var(--bg); }
   section { padding:48px 0; border-top:1px solid var(--line); }
   h2 { font-family:ui-monospace,Consolas,monospace; color:var(--accent); font-size:1.2rem; margin:0 0 24px; }
@@ -32,6 +53,12 @@
   footer { padding:32px 0; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
   @keyframes rise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+
+  /* Responsive stacking for smaller screens */
+  @media (max-width:768px) {
+    header.hero { flex-direction:column-reverse; text-align:left; min-height:auto; gap:28px; padding:32px 0; }
+    .hero-image img { max-width:280px; }
+  }
 
   /* futuristic lab theme */
   :root { --bg:#050912; --panel:rgba(14,28,48,.85); --line:#1b3a5c; --accent:#4fd8ff; }
@@ -50,66 +77,75 @@
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <div id="home-view">
-  <header>
-    <h1>Keerthihan Yogeswaran</h1>
-    <p class="lead">Aspiring electrical engineer in Toronto, building embedded systems and sensor projects.</p>
-    <a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
-  </header>
+    <header class="hero" id="home">
+      <div class="hero-text">
+        <h1>Keerthihan Yogeswaran</h1>
+        <p class="lead">Aspiring electrical engineer in Toronto, building embedded systems and sensor projects.</p>
+        <p class="about-text">I'm an aspiring electrical engineer with hands-on experience in Arduino and ESP32 systems, sensor integration, CAD and 3D printing. I won first place in a mechatronics tournament in 2025.</p>
+        <div>
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Upload your image to the same folder on GitHub and name it portrait.png -->
+        <img src="portrait.png" alt="Illustration of Keerthihan Yogeswaran">
+      </div>
+    </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I'm an aspiring electrical engineer with hands-on experience in Arduino and ESP32 systems, sensor integration, CAD and 3D printing. I won first place in a mechatronics tournament in 2025.</p>
-  </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
+      <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
+      <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
+    </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
-    <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
-    <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
-  </section>
-
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
+    </section>
   </div>
 
   <div id="projects-view" hidden>
-  <section id="projects">
-    <h2>Projects</h2>
-    <article class="card">
-      <h3>Wireless Ruler</h3>
-      <p><em>1st Place, PEO Scarborough Chapter Mechatronics Tournament, 2025</em></p>
-      <ul>
-        <li>Built an ESP32 ultrasonic system that measures up to 1.5 m and runs its own Wi-Fi access point.</li>
-        <li>Created a webpage, hosted on the ESP32, with a button that takes and shows a reading.</li>
-      </ul>
-      <span class="tag">ESP32</span><span class="tag">Ultrasonic sensor</span><span class="tag">Web</span>
-    </article>
-    <article class="card">
-      <h3>EEG Smart Sleep Monitor</h3>
-      <p><em>Independent project, in progress</em></p>
-      <ul>
-        <li>Developing an ESP32-based EEG device to monitor brainwave activity during sleep.</li>
-        <li>Planned: sleep-stage estimation, timed wake-up alerts, sleep summaries and a custom PCB.</li>
-      </ul>
-      <span class="tag">ESP32</span><span class="tag">EEG</span>
-    </article>
-    <article class="card">
-      <h3>Handy-Cap</h3>
-      <p><em>Assistive obstacle detector</em></p>
-      <ul>
-        <li>Built an ultrasonic device with buzzer alerts to warn visually impaired users of obstacles.</li>
-        <li>Wrote the Arduino code and tested detection, finding blind spots at different heights.</li>
-        <li>Added a servo to sweep the sensor vertically and widen coverage.</li>
-      </ul>
-      <span class="tag">Arduino</span><span class="tag">Ultrasonic sensor</span><span class="tag">Servo</span>
-    </article>
-  </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="card">
+        <h3>Wireless Ruler</h3>
+        <p><em>1st Place, PEO Scarborough Chapter Mechatronics Tournament, 2025</em></p>
+        <ul>
+          <li>Built an ESP32 ultrasonic system that measures up to 1.5 m and runs its own Wi-Fi access point.</li>
+          <li>Created a webpage, hosted on the ESP32, with a button that takes and shows a reading.</li>
+        </ul>
+        <span class="tag">ESP32</span><span class="tag">Ultrasonic sensor</span><span class="tag">Web</span>
+      </article>
+      <article class="card">
+        <h3>EEG Smart Sleep Monitor</h3>
+        <p><em>Independent project, in progress</em></p>
+        <ul>
+          <li>Developing an ESP32-based EEG device to monitor brainwave activity during sleep.</li>
+          <li>Planned: sleep-stage estimation, timed wake-up alerts, sleep summaries and a custom PCB.</li>
+        </ul>
+        <span class="tag">ESP32</span><span class="tag">EEG</span>
+      </article>
+      <article class="card">
+        <h3>Handy-Cap</h3>
+        <p><em>Assistive obstacle detector</em></p>
+        <ul>
+          <li>Built an ultrasonic device with buzzer alerts to warn visually impaired users of obstacles.</li>
+          <li>Wrote the Arduino code and tested detection, finding blind spots at different heights.</li>
+          <li>Added a servo to sweep the sensor vertically and widen coverage.</li>
+        </ul>
+        <span class="tag">Arduino</span><span class="tag">Ultrasonic sensor</span><span class="tag">Servo</span>
+      </article>
+    </section>
 
     <a class="btn" href="#home">Back to home</a>
   </div>
