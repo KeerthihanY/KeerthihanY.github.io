@@ -3,63 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name | Engineering Portfolio</title>
+<title>Keerthihan Yogeswaran | Engineering Portfolio</title>
 <style>
-  :root { --ink:#17202a; --muted:#5b6673; --line:#e3e7ec; --accent:#1d5fa7; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  nav { border-bottom:1px solid var(--line); padding:16px 0; }
-  nav a { color:var(--ink); text-decoration:none; margin-right:24px; font-weight:500; }
-  header { padding:80px 0 56px; }
-  h1 { font-size:2.6rem; margin:0 0 8px; line-height:1.15; }
-  h2 { font-size:1.4rem; margin:0 0 20px; }
-  h3 { margin:0 0 6px; }
+  :root { --bg:#0c1117; --panel:#141c26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243142; --accent:#3ddc97; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; color:var(--ink); background-color:var(--bg);
+    background-image:linear-gradient(rgba(61,220,151,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,151,.05) 1px,transparent 1px); background-size:32px 32px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 0; z-index:1; }
+  nav a { display:inline-block; color:var(--muted); text-decoration:none; margin-right:22px; font-family:ui-monospace,Consolas,monospace; font-size:.9rem; }
+  nav a:hover { color:var(--accent); }
+  header { padding:96px 0 72px; animation:rise .8s ease both; }
+  h1 { font-size:clamp(2.2rem,7vw,3.8rem); line-height:1.1; margin:0 0 16px; }
+  .lead { font-size:1.2rem; color:var(--muted); max-width:560px; }
+  .btn { display:inline-block; margin:16px 12px 0 0; padding:10px 22px; border-radius:8px; border:1px solid var(--accent); text-decoration:none; font-weight:600; }
+  .btn.solid { background:var(--accent); color:var(--bg); }
   section { padding:48px 0; border-top:1px solid var(--line); }
-  .lead { font-size:1.15rem; color:var(--muted); max-width:560px; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:24px; margin-bottom:20px; }
-  .tag { display:inline-block; font-size:.8rem; background:#eef3f9; color:var(--accent); padding:2px 10px; border-radius:99px; margin:0 6px 6px 0; }
+  h2 { font-family:ui-monospace,Consolas,monospace; color:var(--accent); font-size:1.2rem; margin:0 0 24px; }
+  h2::before { content:"// "; opacity:.6; }
+  h3 { margin:0; font-size:1.3rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:24px; margin-bottom:22px; transition:transform .2s,border-color .2s; }
+  .card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .card em { color:var(--muted); }
+  .tag { display:inline-block; font-family:ui-monospace,Consolas,monospace; font-size:.78rem; color:var(--accent); border:1px solid var(--line); padding:2px 10px; border-radius:99px; margin:0 6px 6px 0; }
+  img, video { max-width:100%; border-radius:8px; }
   a { color:var(--accent); }
-  footer { padding:32px 0; color:var(--muted); font-size:.9rem; }
+  footer { padding:32px 0; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
+  @keyframes rise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
   <header>
-    <h1>Your Name</h1>
-    <p class="lead">Your field or program. One sentence about what you like to build.</p>
+    <h1>Keerthihan Yogeswaran</h1>
+    <p class="lead">Aspiring electrical engineer in Toronto, building embedded systems and sensor projects.</p>
+    <a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
   </header>
 
   <section id="about">
     <h2>About</h2>
-    <p>Write 3 or 4 sentences: who you are, what you're learning or working on, and what kind of opportunities you're looking for.</p>
-    <p><span class="tag">Skill 1</span><span class="tag">Skill 2</span><span class="tag">Skill 3</span></p>
+    <p>I'm an aspiring electrical engineer with hands-on experience in Arduino and ESP32 systems, sensor integration, CAD and 3D printing. I won first place in a mechatronics tournament in 2025.</p>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
     <article class="card">
-      <h3>6DOF Robotic Arm (in progress)</h3>
-      <p>A six-axis robot arm. Add why you're building it, what you did yourself, one problem you solved, and a photo or video.</p>
-      <span class="tag">ESP32</span><span class="tag">PCA9685</span>
+      <h3>Wireless Ruler</h3>
+      <p><em>1st Place, PEO Scarborough Chapter Mechatronics Tournament, 2025</em></p>
+      <ul>
+        <li>Built an ESP32 ultrasonic system that measures up to 1.5 m and runs its own Wi-Fi access point.</li>
+        <li>Created a webpage, hosted on the ESP32, with a button that takes and shows a reading.</li>
+      </ul>
+      <span class="tag">ESP32</span><span class="tag">Ultrasonic sensor</span><span class="tag">Web</span>
     </article>
     <article class="card">
-      <h3>Project name</h3>
-      <p>What it does, your role, and the result.</p>
-      <span class="tag">Tool</span>
+      <h3>EEG Smart Sleep Monitor</h3>
+      <p><em>Independent project, in progress</em></p>
+      <ul>
+        <li>Developing an ESP32-based EEG device to monitor brainwave activity during sleep.</li>
+        <li>Planned: sleep-stage estimation, timed wake-up alerts, sleep summaries and a custom PCB.</li>
+      </ul>
+      <span class="tag">ESP32</span><span class="tag">EEG</span>
     </article>
+    <article class="card">
+      <h3>Handy-Cap</h3>
+      <p><em>Assistive obstacle detector</em></p>
+      <ul>
+        <li>Built an ultrasonic device with buzzer alerts to warn visually impaired users of obstacles.</li>
+        <li>Wrote the Arduino code and tested detection, finding blind spots at different heights.</li>
+        <li>Added a servo to sweep the sensor vertically and widen coverage.</li>
+      </ul>
+      <span class="tag">Arduino</span><span class="tag">Ultrasonic sensor</span><span class="tag">Servo</span>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
+    <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
+    <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p><a href="mailto:you@example.com">you@example.com</a></p>
-    <p><a href="https://github.com/yourusername">GitHub</a> · <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a></p>
+    <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
   </section>
 
-  <footer>© Your Name</footer>
+  <footer>© Keerthihan Yogeswaran</footer>
 </div>
 </body>
 </html>
