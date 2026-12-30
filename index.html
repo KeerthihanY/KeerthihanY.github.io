@@ -152,7 +152,6 @@
     text-transform: uppercase;
     margin: 0 0 24px;
   }
-  h2::before { content: "[ARC] "; color: var(--arc); font-size: 0.9rem; }
   h3 { margin: 0; font-size: 1.3rem; color: #fff4d6; }
 
   .card {
@@ -202,22 +201,10 @@
     font-family: ui-monospace, Consolas, monospace;
   }
 
-  .scan {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--arc), var(--gold), transparent);
-    opacity: 0.55;
-    pointer-events: none;
-    animation: scan 7s linear infinite;
-  }
   .lead.typing::after { content: "_"; color: var(--arc); }
 
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes scan { to { transform: translateY(100vh); } }
 
   @media (max-width: 768px) {
     header.hero { flex-direction: column-reverse; text-align: left; min-height: auto; gap: 28px; padding: 32px 0; }
@@ -227,7 +214,6 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
-    .scan { display: none; }
   }
 </style>
 </head>
@@ -308,7 +294,6 @@
 
   <footer>© Keerthihan Yogeswaran // Engineering Lab</footer>
 </div>
-<div class="scan"></div>
 <script>
   const el = document.querySelector('.lead');
   if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
