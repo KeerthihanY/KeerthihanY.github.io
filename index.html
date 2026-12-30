@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keerthihan Yogeswaran | Engineering Portfolio</title>
 <style>
-  :root { --bg:#0c1117; --panel:#141c26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243142; --accent:#3ddc97; }
+:root { --bg:#0c1117; --panel:#141c26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243142; --accent:#3ddc97; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; color:var(--ink); background-color:var(--bg);
-    background-image:linear-gradient(rgba(61,220,151,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,151,.05) 1px,transparent 1px); background-size:32px 32px; }
+    background-image:linear-gradient(rgba(79,216,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,255,.05) 1px,transparent 1px); background-size:32px 32px; }
   .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
   nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 0; z-index:1; }
   nav a { display:inline-block; color:var(--muted); text-decoration:none; margin-right:22px; font-family:ui-monospace,Consolas,monospace; font-size:.9rem; }
@@ -32,12 +32,27 @@
   footer { padding:32px 0; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
   @keyframes rise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+
+  /* futuristic lab theme */
+  :root { --bg:#050912; --panel:rgba(14,28,48,.85); --line:#1b3a5c; --accent:#4fd8ff; }
+  h1 { text-shadow:0 0 24px rgba(79,216,255,.55); }
+  .card { position:relative; border-left-width:1px; border-radius:2px; }
+  .card::before, .card::after { content:""; position:absolute; width:18px; height:18px; border:2px solid var(--accent); }
+  .card::before { top:-1px; left:-1px; border-right:0; border-bottom:0; }
+  .card::after { bottom:-1px; right:-1px; border-left:0; border-top:0; }
+  .card:hover { box-shadow:0 0 28px rgba(79,216,255,.25); }
+  .btn { border-radius:2px; }
+  .scan { position:fixed; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:.5; pointer-events:none; animation:scan 7s linear infinite; }
+  @keyframes scan { to { transform:translateY(100vh); } }
+  .lead.typing::after { content:"_"; color:var(--accent); }
+  @media (prefers-reduced-motion:reduce) { .scan { display:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
+  <div id="home-view">
   <header>
     <h1>Keerthihan Yogeswaran</h1>
     <p class="lead">Aspiring electrical engineer in Toronto, building embedded systems and sensor projects.</p>
@@ -49,6 +64,21 @@
     <p>I'm an aspiring electrical engineer with hands-on experience in Arduino and ESP32 systems, sensor integration, CAD and 3D printing. I won first place in a mechatronics tournament in 2025.</p>
   </section>
 
+  <section id="skills">
+    <h2>Skills</h2>
+    <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
+    <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
+    <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
+  </section>
+
+  </div>
+
+  <div id="projects-view" hidden>
   <section id="projects">
     <h2>Projects</h2>
     <article class="card">
@@ -81,19 +111,35 @@
     </article>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
-    <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
-    <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
-  </section>
+    <a class="btn" href="#home">Back to home</a>
+  </div>
 
   <footer>© Keerthihan Yogeswaran</footer>
 </div>
+<div class="scan"></div>
+<script>
+  const el = document.querySelector('.lead');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const text = el.textContent; let i = 0;
+    el.style.minHeight = el.offsetHeight + 'px';
+    el.textContent = ''; el.classList.add('typing');
+    const timer = setInterval(() => {
+      el.textContent = text.slice(0, ++i);
+      if (i >= text.length) clearInterval(timer);
+    }, 35);
+  }
+</script>
+<script>
+  // show either the home view or the projects view
+  function showView() {
+    const onProjects = location.hash === '#projects';
+    document.getElementById('home-view').hidden = onProjects;
+    document.getElementById('projects-view').hidden = !onProjects;
+    const target = !onProjects && location.hash && document.querySelector(location.hash);
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', showView);
+  showView();
+</script>
 </body>
 </html>
