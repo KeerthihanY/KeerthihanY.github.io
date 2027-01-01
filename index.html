@@ -14,123 +14,295 @@
     --red: #b81d24;
     --gold: #f0b429;
     --arc: #5ce1ff;
+    --bp-bg: #0a1f36;
+    --bp-line: rgba(140, 215, 255, 0.22);
+    --bp-ink: #eaf6ff;
+    --bp-muted: #9fd3f5;
     --accent: var(--gold);
+    --space-section: clamp(32px, 5vw, 64px);
+    --space-panel: clamp(18px, 2.5vw, 32px);
+    --space-gap: clamp(16px, 2.6vw, 32px);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; min-height: 100%; }
   body {
     margin: 0;
+    min-height: 100dvh;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.08rem);
     line-height: 1.65;
     color: var(--ink);
     background-color: var(--bg);
+    position: relative;
+  }
+
+  /* Animated background layer so it can fade in separately */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
       radial-gradient(circle at 75% 35%, rgba(92, 225, 255, 0.14), transparent 36%),
       radial-gradient(circle at 18% 20%, rgba(184, 29, 36, 0.22), transparent 42%),
       linear-gradient(rgba(240, 180, 41, 0.045) 1px, transparent 1px),
       linear-gradient(90deg, rgba(240, 180, 41, 0.045) 1px, transparent 1px);
-    background-size: auto, auto, 36px 36px, 36px 36px;
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
-  nav {
-    position: sticky;
-    top: 0;
-    background: rgba(12, 6, 7, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--red);
-    box-shadow: 0 2px 18px rgba(184, 29, 36, 0.25);
-    padding: 14px 0;
-    z-index: 10;
+  .wrap {
+    width: min(100%, clamp(780px, 92vw, 1520px));
+    margin: 0 auto;
+    padding: 0 clamp(16px, 2.5vw, 32px);
   }
-  nav a {
-    display: inline-block;
-    color: var(--muted);
-    text-decoration: none;
-    margin-right: 22px;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  nav a:hover { color: var(--gold); text-shadow: 0 0 10px rgba(240, 180, 41, 0.6); }
 
-  /* Two-column landing page hero */
-  header.hero {
+  /* Smooth boot-up sequence on initial home load */
+  body.is-home::before {
+    opacity: 0;
+    animation: smoothFade 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+  }
+  body.is-home .hero-label {
+    opacity: 0;
+    animation: smoothFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+  body.is-home .hero-copy {
+    opacity: 0;
+    animation: smoothRise 1.0s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+  }
+  body.is-home .home-nav-slot {
+    opacity: 0;
+    animation: smoothFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) 3.35s forwards;
+  }
+  body.is-home nav.island-nav.home-island {
+    width: clamp(64px, 7vw, 86px);
+    min-height: clamp(28px, 3.2vw, 36px);
+    padding: 0 clamp(10px, 1.2vw, 16px);
+    border-top-color: var(--gold);
+    clip-path: polygon(0% 0%, 100% 0%, 82% 100%, 18% 100%);
+    animation: trapezoidUnfold 0.95s cubic-bezier(0.22, 1, 0.36, 1) 3.45s forwards;
+  }
+  body.is-home nav.island-nav.home-island .island-trigger {
+    animation: triggerHide 0.35s ease 3.5s forwards;
+  }
+  body.is-home nav.island-nav.home-island .island-links {
+    animation: linksReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 3.65s forwards;
+  }
+  body.is-home footer {
+    opacity: 0;
+    animation: smoothFade 1.0s cubic-bezier(0.22, 1, 0.36, 1) 4.0s forwards;
+  }
+
+  /* Compact Upside-Down Trapezoid Island -> Expand on Hover (sub-pages) */
+  .nav-slot {
+    position: fixed;
+    top: clamp(6px, 1vw, 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 2px 0;
+    pointer-events: none;
+    filter:
+      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65))
+      drop-shadow(0 0 12px rgba(240, 180, 41, 0.24));
+  }
+  body.is-home .nav-slot {
+    display: none;
+  }
+
+  /* Home page island: non-sticky, centered between the text and bottom line */
+  .home-nav-slot {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(64px, 11vh, 116px);
+    padding: 2px 0;
+    filter:
+      drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65))
+      drop-shadow(0 0 12px rgba(240, 180, 41, 0.24));
+  }
+
+  nav.island-nav {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-    min-height: calc(100vh - 110px);
-    padding: 48px 0;
-    animation: rise 0.8s ease both;
+    justify-content: center;
+    width: clamp(58px, 6vw, 76px);
+    min-height: clamp(26px, 3vw, 32px);
+    padding: 0 clamp(8px, 1vw, 14px);
+    background: rgba(14, 6, 8, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 2px solid var(--gold);
+    clip-path: polygon(0% 0%, 100% 0%, 82% 100%, 18% 100%);
+    overflow: hidden;
+    transition:
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-top-color 0.28s ease;
   }
-  .hero-text { flex: 1 1 52%; }
+  nav.island-nav:hover,
+  nav.island-nav:focus-within {
+    width: min(100vw - 24px, clamp(480px, 52vw, 640px));
+    min-height: clamp(38px, 4vw, 48px);
+    padding: 4px clamp(16px, 2.5vw, 32px);
+    border-top-color: var(--red);
+    clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+  }
+
+  nav.island-nav.home-island {
+    --open-width: min(100vw - 24px, clamp(540px, 60vw, 740px));
+    --open-min-height: clamp(46px, 5vw, 58px);
+    --open-padding: 6px clamp(22px, 3vw, 40px);
+  }
+  nav.island-nav.home-island .island-links {
+    gap: clamp(6px, 1vw, 14px);
+  }
+  nav.island-nav.home-island .island-links a {
+    padding: clamp(6px, 0.6vw, 9px) clamp(11px, 1.3vw, 18px);
+    font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem);
+  }
+
+  .island-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(26px, 3vw, 32px);
+    flex-shrink: 0;
+    transition: width 0.3s ease, opacity 0.22s ease;
+  }
+  .island-bar {
+    width: clamp(16px, 1.8vw, 22px);
+    height: 3px;
+    border-radius: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold), 0 0 14px rgba(92, 225, 255, 0.35);
+  }
+  .island-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.5vw, 8px);
+    max-width: 0;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  nav.island-nav:hover .island-trigger,
+  nav.island-nav:focus-within .island-trigger {
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  nav.island-nav:hover .island-links,
+  nav.island-nav:focus-within .island-links {
+    max-width: 580px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .island-links a {
+    display: inline-block;
+    padding: clamp(4px, 0.4vw, 6px) clamp(8px, 1vw, 14px);
+    color: var(--muted);
+    text-decoration: none;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.88rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, background 0.2s, text-shadow 0.2s, border-color 0.2s;
+  }
+  .island-links a:hover,
+  .island-links a:focus-visible {
+    color: var(--gold);
+    background: rgba(240, 180, 41, 0.12);
+    text-shadow: 0 0 10px rgba(240, 180, 41, 0.5);
+    outline: none;
+  }
+  .island-links a.is-active {
+    color: var(--gold);
+    background: rgba(240, 180, 41, 0.16);
+    border-bottom-color: var(--gold);
+    text-shadow: 0 0 12px rgba(240, 180, 41, 0.55);
+  }
+
+  /* Centered Landing page hero */
+  header.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100dvh;
+    padding: clamp(72px, 10vh, 110px) 0 clamp(48px, 7vh, 72px);
+  }
   .hero-label {
+    position: absolute;
+    top: clamp(24px, 4vh, 44px);
+    left: 50%;
+    transform: translateX(-50%);
     display: inline-block;
     font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.78rem;
+    font-size: clamp(0.75rem, 0.22vw + 0.7rem, 0.9rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--arc);
     border: 1px solid rgba(92, 225, 255, 0.45);
     background: rgba(92, 225, 255, 0.08);
-    padding: 4px 12px;
-    margin-bottom: 14px;
+    padding: clamp(4px, 0.4vw, 6px) clamp(12px, 1.4vw, 18px);
     box-shadow: 0 0 14px rgba(92, 225, 255, 0.2);
+    white-space: nowrap;
   }
-  .hero-image {
-    position: relative;
-    flex: 1 1 48%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-  }
-  .hero-image::before {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    border: 2px dashed rgba(92, 225, 255, 0.35);
-    top: 18%;
-    box-shadow: 0 0 40px rgba(92, 225, 255, 0.22), inset 0 0 32px rgba(92, 225, 255, 0.16);
-    animation: spin 18s linear infinite;
-    z-index: 0;
-  }
-  .hero-image img {
-    position: relative;
-    z-index: 1;
+  .hero-text {
     width: 100%;
-    max-width: 380px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 0 26px rgba(92, 225, 255, 0.35)) drop-shadow(0 0 10px rgba(184, 29, 36, 0.35));
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   h1 {
-    font-size: clamp(2.2rem, 6vw, 3.6rem);
-    line-height: 1.08;
-    margin: 0 0 16px;
+    font-size: clamp(2.8rem, 8.2vw + 1rem, 8.5rem);
+    line-height: 0.96;
+    margin: 0 0 clamp(18px, 2.4vw, 32px);
     text-transform: uppercase;
     letter-spacing: 0.02em;
     color: var(--ink);
-    text-shadow: 0 0 22px rgba(240, 180, 41, 0.45), 0 0 4px rgba(184, 29, 36, 0.7);
+    text-shadow: 0 0 28px rgba(240, 180, 41, 0.45), 0 0 6px rgba(184, 29, 36, 0.7);
   }
-  .lead { font-size: 1.15rem; color: var(--gold); max-width: 520px; margin: 0 0 16px; }
-  .about-text { color: var(--ink); max-width: 520px; margin: 0 0 24px; opacity: 0.92; }
+  .lead {
+    font-size: clamp(1.1rem, 0.8vw + 0.95rem, 1.65rem);
+    color: var(--gold);
+    max-width: min(100%, clamp(480px, 52vw, 720px));
+    margin: 0 auto;
+  }
+
+  /* Smooth in-place character fade */
+  .type-char {
+    display: inline;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    white-space: pre-wrap;
+  }
+  .type-char.is-shown {
+    opacity: 1;
+  }
 
   .btn {
     display: inline-block;
-    margin: 8px 12px 0 0;
-    padding: 10px 22px;
+    margin: 8px clamp(10px, 1.2vw, 16px) 0 0;
+    padding: clamp(9px, 1vw, 13px) clamp(18px, 2.2vw, 28px);
     border-radius: 2px;
     border: 1px solid var(--gold);
     text-decoration: none;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    font-size: 0.88rem;
+    font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem);
     color: var(--gold);
     transition: background 0.2s, box-shadow 0.2s, color 0.2s;
   }
@@ -143,50 +315,282 @@
   }
   .btn.solid:hover { box-shadow: 0 0 24px rgba(240, 180, 41, 0.55); }
 
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  section { padding: var(--space-section) 0; border-top: 1px solid var(--line); }
   h2 {
     font-family: ui-monospace, Consolas, monospace;
     color: var(--gold);
-    font-size: 1.2rem;
+    font-size: clamp(1.05rem, 0.55vw + 0.9rem, 1.45rem);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin: 0 0 24px;
+    margin: 0 0 clamp(18px, 2.4vw, 32px);
   }
-  h3 { margin: 0; font-size: 1.3rem; color: #fff4d6; }
+  h3 { margin: 0; font-size: clamp(1.15rem, 0.5vw + 1rem, 1.55rem); color: #fff4d6; }
 
-  .card {
+  .hud-panel {
     position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 2px;
-    padding: 24px;
-    margin-bottom: 22px;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    padding: var(--space-panel);
+    margin-bottom: clamp(18px, 2.4vw, 28px);
+    box-shadow: inset 0 0 24px rgba(184, 29, 36, 0.14);
   }
-  .card::before, .card::after {
+  .hud-panel::before, .hud-panel::after {
     content: "";
     position: absolute;
-    width: 18px;
-    height: 18px;
+    width: clamp(12px, 1.5vw, 22px);
+    height: clamp(12px, 1.5vw, 22px);
     border: 2px solid var(--gold);
   }
-  .card::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-  .card::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: 0 0 24px rgba(184, 29, 36, 0.35), 0 0 12px rgba(240, 180, 41, 0.25);
+  .hud-panel::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .hud-panel p { margin: 0 0 clamp(10px, 1.4vw, 18px); }
+  .hud-panel p:last-child { margin-bottom: 0; }
+
+  /* Drafting Table / Workbench */
+  .drafting-table {
+    position: relative;
+    background-color: #16100d;
+    background-image:
+      linear-gradient(rgba(240, 180, 41, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240, 180, 41, 0.055) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(240, 180, 41, 0.12), transparent 65%),
+      linear-gradient(180deg, #1b130f 0%, #120c0a 100%);
+    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+    border: clamp(5px, 0.8vw, 11px) solid #2a1813;
+    border-radius: 4px;
+    padding: clamp(28px, 4vw, 52px) clamp(18px, 3.2vw, 44px) clamp(34px, 4.8vw, 60px);
+    box-shadow:
+      0 24px 54px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px rgba(240, 180, 41, 0.28),
+      inset 0 12px 32px rgba(0, 0, 0, 0.45);
+    margin-bottom: clamp(18px, 2.4vw, 28px);
   }
-  .card em { color: var(--muted); }
+  .table-ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(8px, 1vw, 13px);
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(240, 180, 41, 0.45) 0,
+      rgba(240, 180, 41, 0.45) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+    border-bottom: 1px solid rgba(240, 180, 41, 0.25);
+    pointer-events: none;
+  }
+  .table-label {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(0.75rem, 0.18vw + 0.7rem, 0.85rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: clamp(18px, 2.4vw, 30px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(220px, 22vw, 300px), 1fr));
+    gap: var(--space-gap);
+    align-items: stretch;
+  }
+
+  .bp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(var(--bp-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1.5px solid rgba(92, 225, 255, 0.55);
+    border-radius: 2px;
+    padding: clamp(16px, 2vw, 26px);
+    color: var(--bp-ink);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 4px rgba(10, 31, 54, 0.7),
+      inset 0 0 0 5px rgba(92, 225, 255, 0.25);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+  .bp-card:nth-child(1) { transform: rotate(-2deg); }
+  .bp-card:nth-child(2) { transform: rotate(1.5deg) translateY(6px); }
+  .bp-card:nth-child(3) { transform: rotate(-1.2deg); }
+  .bp-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 49.6%, rgba(159, 211, 245, 0.16) 50%, transparent 50.4%);
+    pointer-events: none;
+  }
+  .bp-card::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+    width: clamp(46px, 5vw, 66px);
+    height: clamp(12px, 1.4vw, 17px);
+    background: rgba(240, 180, 41, 0.28);
+    border: 1px solid rgba(240, 180, 41, 0.35);
+    pointer-events: none;
+  }
+  .bp-card:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.02);
+    z-index: 2;
+    border-color: var(--arc);
+    box-shadow:
+      0 18px 34px rgba(0, 0, 0, 0.65),
+      0 0 20px rgba(92, 225, 255, 0.32),
+      inset 0 0 0 4px rgba(10, 31, 54, 0.7),
+      inset 0 0 0 5px rgba(92, 225, 255, 0.45);
+  }
+  .bp-link {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+  .bp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(0.75rem, 0.18vw + 0.7rem, 0.85rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bp-muted);
+    border-bottom: 1px solid rgba(159, 211, 245, 0.3);
+    padding-bottom: 8px;
+    margin-bottom: clamp(10px, 1.4vw, 18px);
+  }
+  .bp-card h3 {
+    color: #ffffff;
+    font-family: ui-monospace, Consolas, monospace;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+  .bp-sub {
+    color: var(--bp-muted);
+    font-size: clamp(0.82rem, 0.2vw + 0.78rem, 0.96rem);
+    margin: 0 0 clamp(10px, 1.2vw, 14px);
+  }
+  .bp-summary {
+    color: var(--bp-ink);
+    font-size: clamp(0.9rem, 0.22vw + 0.84rem, 1.04rem);
+    margin: 0 0 clamp(12px, 1.6vw, 20px);
+    flex: 1;
+    opacity: 0.92;
+  }
+  .bp-tags { margin-bottom: clamp(10px, 1.4vw, 18px); }
+  .bp-cta {
+    display: inline-block;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.88rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--arc);
+    border-top: 1px dashed rgba(159, 211, 245, 0.35);
+    padding-top: 10px;
+  }
+
+  .bp-sheet-wrap { perspective: 1200px; }
+  .bp-sheet {
+    position: relative;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(rgba(140, 215, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 215, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(rgba(140, 215, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 215, 255, 0.08) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    border: 2px solid rgba(92, 225, 255, 0.7);
+    border-radius: 2px;
+    padding: clamp(20px, 3vw, 40px);
+    color: var(--bp-ink);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.5),
+      0 0 28px rgba(92, 225, 255, 0.18),
+      inset 0 0 0 6px rgba(10, 31, 54, 0.8),
+      inset 0 0 0 7px rgba(92, 225, 255, 0.4);
+    transform-origin: top center;
+    animation: bpUnfold 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bp-sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1.5px solid rgba(92, 225, 255, 0.45);
+    padding-bottom: clamp(10px, 1.4vw, 16px);
+    margin-bottom: clamp(16px, 2.2vw, 26px);
+  }
+  .bp-sheet h3 {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(1.25rem, 2.2vw + 0.7rem, 2.2rem);
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .bp-sheet-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(0.76rem, 0.2vw + 0.7rem, 0.92rem);
+    color: var(--arc);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .bp-notes {
+    margin: 0 0 clamp(18px, 2.4vw, 30px);
+    padding-left: clamp(16px, 2vw, 24px);
+  }
+  .bp-notes li { margin-bottom: clamp(6px, 0.9vw, 12px); }
+
+  .bp-titleblock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 16vw, 200px), 1fr));
+    border: 1px solid rgba(92, 225, 255, 0.45);
+    background: rgba(6, 20, 36, 0.72);
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .bp-cell {
+    padding: clamp(8px, 1.1vw, 14px) clamp(10px, 1.3vw, 16px);
+    border-right: 1px solid rgba(92, 225, 255, 0.3);
+    border-bottom: 1px solid rgba(92, 225, 255, 0.3);
+  }
+  .bp-cell span {
+    display: block;
+    font-size: clamp(0.75rem, 0.15vw + 0.7rem, 0.82rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bp-muted);
+    margin-bottom: 2px;
+  }
+  .bp-cell strong {
+    font-size: clamp(0.82rem, 0.2vw + 0.78rem, 0.98rem);
+    color: #ffffff;
+  }
 
   .tag {
     display: inline-block;
     font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.78rem;
+    font-size: clamp(0.75rem, 0.18vw + 0.7rem, 0.88rem);
     color: var(--arc);
-    border: 1px solid rgba(92, 225, 255, 0.4);
-    background: rgba(92, 225, 255, 0.06);
-    padding: 2px 10px;
+    border: 1px solid rgba(92, 225, 255, 0.45);
+    background: rgba(92, 225, 255, 0.08);
+    padding: 2px clamp(7px, 0.9vw, 12px);
     border-radius: 2px;
     margin: 0 6px 6px 0;
   }
@@ -194,128 +598,442 @@
   img, video { max-width: 100%; border-radius: 4px; }
   a { color: var(--gold); }
   footer {
-    padding: 32px 0;
+    padding: clamp(24px, 3.2vw, 44px) 0;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: clamp(0.82rem, 0.22vw + 0.76rem, 0.98rem);
     border-top: 1px solid var(--line);
     font-family: ui-monospace, Consolas, monospace;
+    text-align: center;
   }
 
-  .lead.typing::after { content: "_"; color: var(--arc); }
-
-  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes smoothFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes smoothRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes trapezoidUnfold {
+    0% {
+      width: clamp(64px, 7vw, 86px);
+      min-height: clamp(28px, 3.2vw, 36px);
+      padding: 0 clamp(10px, 1.2vw, 16px);
+      border-top-color: var(--gold);
+      clip-path: polygon(0% 0%, 100% 0%, 82% 100%, 18% 100%);
+    }
+    100% {
+      width: var(--open-width, min(100vw - 24px, clamp(540px, 60vw, 740px)));
+      min-height: var(--open-min-height, clamp(46px, 5vw, 58px));
+      padding: var(--open-padding, 6px clamp(22px, 3vw, 40px));
+      border-top-color: var(--red);
+      clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+    }
+  }
+  @keyframes triggerHide {
+    to {
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+  }
+  @keyframes linksReveal {
+    from {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    to {
+      max-width: 680px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  @keyframes bpUnfold {
+    0% { opacity: 0; transform: scaleY(0.18) rotateX(-28deg); }
+    60% { opacity: 1; transform: scaleY(1.02) rotateX(0deg); }
+    100% { opacity: 1; transform: scaleY(1) rotateX(0deg); }
+  }
 
   @media (max-width: 768px) {
-    header.hero { flex-direction: column-reverse; text-align: left; min-height: auto; gap: 28px; padding: 32px 0; }
-    .hero-image img { max-width: 280px; }
-    .hero-image::before { width: 220px; height: 220px; }
+    nav.island-nav:hover,
+    nav.island-nav:focus-within {
+      width: calc(100vw - 24px);
+      padding: 4px 10px;
+    }
+    nav.island-nav.home-island {
+      --open-width: calc(100vw - 24px);
+      --open-padding: 6px 8px;
+    }
+    nav.island-nav.home-island .island-links {
+      gap: 2px;
+    }
+    nav.island-nav.home-island .island-links a,
+    .island-links a {
+      padding: 4px 6px;
+      font-size: 0.72rem;
+    }
+    header.hero { min-height: auto; padding: clamp(72px, 10vh, 96px) 0 clamp(32px, 5vh, 48px); }
+    .bp-card:nth-child(1),
+    .bp-card:nth-child(2),
+    .bp-card:nth-child(3) { transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
+    body.is-home::before,
+    body.is-home .hero-label,
+    body.is-home .hero-copy,
+    body.is-home .home-nav-slot,
+    body.is-home footer,
+    .type-char {
+      opacity: 1 !important;
+    }
+    body.is-home nav.island-nav.home-island {
+      width: var(--open-width, min(100vw - 24px, clamp(540px, 60vw, 740px))) !important;
+      min-height: var(--open-min-height, clamp(46px, 5vw, 58px)) !important;
+      padding: var(--open-padding, 6px clamp(22px, 3vw, 40px)) !important;
+      border-top-color: var(--red) !important;
+      clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%) !important;
+    }
+    body.is-home nav.island-nav.home-island .island-trigger {
+      width: 0 !important;
+      opacity: 0 !important;
+      overflow: hidden !important;
+    }
+    body.is-home nav.island-nav.home-island .island-links {
+      max-width: 680px !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
     html { scroll-behavior: auto; }
   }
 </style>
 </head>
-<body>
+<body class="is-home">
 <div class="wrap">
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="nav-slot">
+    <nav class="island-nav" aria-label="Primary navigation">
+      <div class="island-trigger" aria-hidden="true">
+        <span class="island-bar"></span>
+      </div>
+      <div class="island-links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </nav>
+  </div>
 
   <div id="home-view">
     <header class="hero" id="home">
+      <span class="hero-label">System Online</span>
       <div class="hero-text">
-        <span class="hero-label">System Online // Toronto, ON</span>
-        <h1>Keerthihan Yogeswaran</h1>
-        <p class="lead">Aspiring electrical engineer in Toronto, building embedded systems and sensor projects.</p>
-        <p class="about-text">I'm an aspiring electrical engineer with hands-on experience in Arduino and ESP32 systems, sensor integration, CAD and 3D printing. I won first place in a mechatronics tournament in 2025.</p>
-        <div>
-          <a class="btn solid" href="#projects">See my projects</a>
-          <a class="btn" href="#contact">Contact me</a>
+        <div class="hero-copy">
+          <h1>Hey, I'm Keerthihan</h1>
+          <p class="lead">Aspiring electrical engineer from Toronto.</p>
+        </div>
+        <div class="home-nav-slot">
+          <nav class="island-nav home-island" aria-label="Home navigation">
+            <div class="island-trigger" aria-hidden="true">
+              <span class="island-bar"></span>
+            </div>
+            <div class="island-links">
+              <a href="#home" data-nav="home">Home</a>
+              <a href="#about" data-nav="about">About</a>
+              <a href="#projects" data-nav="projects">Projects</a>
+              <a href="#skills" data-nav="skills">Skills</a>
+              <a href="#contact" data-nav="contact">Contact</a>
+            </div>
+          </nav>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="portrait.png.png" alt="Illustration of Keerthihan Yogeswaran">
-      </div>
     </header>
+  </div>
 
+  <div id="about-view" hidden>
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="hud-panel">
+        <p>I've always been drawn to how things work under the hood. Most of my free time goes toward tinkering with Arduino and ESP32 builds, wiring up sensors, and turning CAD models into 3D-printed parts.</p>
+        <p>I love the trial-and-error side of engineering—especially when a prototype finally works the way it's supposed to, like when my wireless ruler took first place at a mechatronics tournament in 2025.</p>
+        <p>Right now, I'm diving deeper into custom PCB design and working on an EEG sleep monitor. Check out the Projects tab to unfold the blueprints for what I've been building.</p>
+      </div>
+    </section>
+
+    <a class="btn solid" href="#projects">See my projects</a>
+    <a class="btn" href="#home">Back to home</a>
+  </div>
+
+  <div id="skills-view" hidden>
     <section id="skills">
       <h2>Skills</h2>
-      <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
-      <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
-      <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
+      <div class="hud-panel">
+        <p><strong>Embedded:</strong> Arduino, ESP32, ultrasonic sensors, servo motors, microcontroller programming</p>
+        <p><strong>Design and prototyping:</strong> CAD, 3D modeling, 3D printing, electronic prototyping, troubleshooting</p>
+        <p><strong>Coding:</strong> Python, C++, C#, Visual Basic</p>
+      </div>
     </section>
 
+    <a class="btn" href="#home">Back to home</a>
+  </div>
+
+  <div id="contact-view" hidden>
     <section id="contact">
       <h2>Contact</h2>
-      <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
+      <div class="hud-panel">
+        <p><a href="mailto:keerthihan01@gmail.com">keerthihan01@gmail.com</a></p>
+      </div>
     </section>
+
+    <a class="btn" href="#home">Back to home</a>
   </div>
 
   <div id="projects-view" hidden>
     <section id="projects">
-      <h2>Projects</h2>
-      <article class="card">
-        <h3>Wireless Ruler</h3>
-        <p><em>1st Place, PEO Scarborough Chapter Mechatronics Tournament, 2025</em></p>
-        <ul>
+      <h2>Projects // Drafting Table</h2>
+      <div class="drafting-table">
+        <div class="table-ruler" aria-hidden="true"></div>
+        <div class="table-label">
+          <span>WORKBENCH // 03 SHEETS</span>
+          <span>SELECT A BLUEPRINT TO UNFOLD</span>
+        </div>
+        <div class="projects-grid">
+          <article class="bp-card">
+            <a class="bp-link" href="#project-wireless-ruler">
+              <div class="bp-top">
+                <span>DWG-01</span>
+                <span>2025</span>
+              </div>
+              <h3>Wireless Ruler</h3>
+              <p class="bp-sub">1st Place, PEO Scarborough Mechatronics</p>
+              <p class="bp-summary">ESP32 ultrasonic rangefinder up to 1.5 m with a self-hosted Wi-Fi page.</p>
+              <div class="bp-tags">
+                <span class="tag">ESP32</span><span class="tag">Ultrasonic</span><span class="tag">Web</span>
+              </div>
+              <span class="bp-cta">Unfold blueprint -&gt;</span>
+            </a>
+          </article>
+
+          <article class="bp-card">
+            <a class="bp-link" href="#project-eeg-monitor">
+              <div class="bp-top">
+                <span>DWG-02</span>
+                <span>In Progress</span>
+              </div>
+              <h3>EEG Sleep Monitor</h3>
+              <p class="bp-sub">Independent hardware project</p>
+              <p class="bp-summary">ESP32 brainwave monitor planned for sleep-stage tracking and a custom PCB.</p>
+              <div class="bp-tags">
+                <span class="tag">ESP32</span><span class="tag">EEG</span>
+              </div>
+              <span class="bp-cta">Unfold blueprint -&gt;</span>
+            </a>
+          </article>
+
+          <article class="bp-card">
+            <a class="bp-link" href="#project-handy-cap">
+              <div class="bp-top">
+                <span>DWG-03</span>
+                <span>Prototype</span>
+              </div>
+              <h3>Handy-Cap</h3>
+              <p class="bp-sub">Assistive obstacle detector</p>
+              <p class="bp-summary">Arduino ultrasonic alert with buzzer feedback and a vertical servo sweep.</p>
+              <div class="bp-tags">
+                <span class="tag">Arduino</span><span class="tag">Ultrasonic</span><span class="tag">Servo</span>
+              </div>
+              <span class="bp-cta">Unfold blueprint -&gt;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <a class="btn" href="#home">Back to home</a>
+  </div>
+
+  <div id="project-detail-view" hidden>
+    <section id="project-wireless-ruler" class="project-detail bp-sheet-wrap" hidden>
+      <h2>Blueprint // Sheet 01</h2>
+      <article class="bp-sheet">
+        <div class="bp-sheet-head">
+          <h3>Wireless Ruler</h3>
+          <span class="bp-sheet-code">DWG-01 // REV A</span>
+        </div>
+        <ul class="bp-notes">
           <li>Built an ESP32 ultrasonic system that measures up to 1.5 m and runs its own Wi-Fi access point.</li>
           <li>Created a webpage, hosted on the ESP32, with a button that takes and shows a reading.</li>
         </ul>
-        <span class="tag">ESP32</span><span class="tag">Ultrasonic sensor</span><span class="tag">Web</span>
+        <div class="bp-tags">
+          <span class="tag">ESP32</span><span class="tag">Ultrasonic sensor</span><span class="tag">Web</span>
+        </div>
+        <div class="bp-titleblock">
+          <div class="bp-cell"><span>Project</span><strong>Wireless Ruler</strong></div>
+          <div class="bp-cell"><span>Award</span><strong>1st Place, 2025</strong></div>
+          <div class="bp-cell"><span>Controller</span><strong>ESP32</strong></div>
+          <div class="bp-cell"><span>Range</span><strong>Up to 1.5 m</strong></div>
+        </div>
       </article>
-      <article class="card">
-        <h3>EEG Smart Sleep Monitor</h3>
-        <p><em>Independent project, in progress</em></p>
-        <ul>
+    </section>
+
+    <section id="project-eeg-monitor" class="project-detail bp-sheet-wrap" hidden>
+      <h2>Blueprint // Sheet 02</h2>
+      <article class="bp-sheet">
+        <div class="bp-sheet-head">
+          <h3>EEG Smart Sleep Monitor</h3>
+          <span class="bp-sheet-code">DWG-02 // REV A</span>
+        </div>
+        <ul class="bp-notes">
           <li>Developing an ESP32-based EEG device to monitor brainwave activity during sleep.</li>
           <li>Planned: sleep-stage estimation, timed wake-up alerts, sleep summaries and a custom PCB.</li>
         </ul>
-        <span class="tag">ESP32</span><span class="tag">EEG</span>
+        <div class="bp-tags">
+          <span class="tag">ESP32</span><span class="tag">EEG</span>
+        </div>
+        <div class="bp-titleblock">
+          <div class="bp-cell"><span>Project</span><strong>EEG Sleep Monitor</strong></div>
+          <div class="bp-cell"><span>Status</span><strong>In Progress</strong></div>
+          <div class="bp-cell"><span>Controller</span><strong>ESP32</strong></div>
+          <div class="bp-cell"><span>Next Step</span><strong>Custom PCB</strong></div>
+        </div>
       </article>
-      <article class="card">
-        <h3>Handy-Cap</h3>
-        <p><em>Assistive obstacle detector</em></p>
-        <ul>
+    </section>
+
+    <section id="project-handy-cap" class="project-detail bp-sheet-wrap" hidden>
+      <h2>Blueprint // Sheet 03</h2>
+      <article class="bp-sheet">
+        <div class="bp-sheet-head">
+          <h3>Handy-Cap</h3>
+          <span class="bp-sheet-code">DWG-03 // REV A</span>
+        </div>
+        <ul class="bp-notes">
           <li>Built an ultrasonic device with buzzer alerts to warn visually impaired users of obstacles.</li>
           <li>Wrote the Arduino code and tested detection, finding blind spots at different heights.</li>
           <li>Added a servo to sweep the sensor vertically and widen coverage.</li>
         </ul>
-        <span class="tag">Arduino</span><span class="tag">Ultrasonic sensor</span><span class="tag">Servo</span>
+        <div class="bp-tags">
+          <span class="tag">Arduino</span><span class="tag">Ultrasonic sensor</span><span class="tag">Servo</span>
+        </div>
+        <div class="bp-titleblock">
+          <div class="bp-cell"><span>Project</span><strong>Handy-Cap</strong></div>
+          <div class="bp-cell"><span>Status</span><strong>Prototype</strong></div>
+          <div class="bp-cell"><span>Controller</span><strong>Arduino</strong></div>
+          <div class="bp-cell"><span>Actuation</span><strong>Servo Sweep</strong></div>
+        </div>
       </article>
     </section>
 
+    <a class="btn" href="#projects">Back to drafting table</a>
     <a class="btn" href="#home">Back to home</a>
   </div>
 
   <footer>© Keerthihan Yogeswaran // Engineering Lab</footer>
 </div>
 <script>
-  const el = document.querySelector('.lead');
-  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const text = el.textContent; let i = 0;
-    el.style.minHeight = el.offsetHeight + 'px';
-    el.textContent = ''; el.classList.add('typing');
-    const timer = setInterval(() => {
-      el.textContent = text.slice(0, ++i);
-      if (i >= text.length) clearInterval(timer);
-    }, 35);
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  function scrollToTopNow() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+  window.addEventListener('pageshow', scrollToTopNow);
+</script>
+<script>
+  function prepareSmoothType(el, fadeDuration = '0.28s') {
+    const rawText = el.textContent;
+    el.setAttribute('aria-label', rawText);
+    el.textContent = '';
+    const spans = Array.from(rawText).map(ch => {
+      const span = document.createElement('span');
+      span.className = 'type-char';
+      span.style.transitionDuration = fadeDuration;
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = ch;
+      el.appendChild(span);
+      return span;
+    });
+    return spans;
+  }
+
+  function revealCharsSmoothly(spans, stepMs) {
+    spans.forEach((span, idx) => {
+      setTimeout(() => {
+        span.classList.add('is-shown');
+      }, idx * stepMs);
+    });
+  }
+
+  const titleEl = document.querySelector('#home h1');
+  const leadEl = document.querySelector('#home .lead');
+  if (titleEl && leadEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const titleSpans = prepareSmoothType(titleEl, '0.28s');
+    const leadSpans = prepareSmoothType(leadEl, '0.18s');
+
+    setTimeout(() => {
+      revealCharsSmoothly(titleSpans, 45);
+      revealCharsSmoothly(leadSpans, 24);
+    }, 1750);
   }
 </script>
 <script>
-  // show either the home view or the projects view
+  function updateActiveNav(currentTab) {
+    document.querySelectorAll('.island-links a[data-nav]').forEach(link => {
+      const isCurrent = link.dataset.nav === currentTab;
+      link.classList.toggle('is-active', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
   function showView() {
-    const onProjects = location.hash === '#projects';
-    document.getElementById('home-view').hidden = onProjects;
+    const hash = location.hash;
+    const detailSections = document.querySelectorAll('.project-detail');
+    const activeDetail = Array.from(detailSections).find(sec => '#' + sec.id === hash);
+    const onAbout = hash === '#about';
+    const onProjects = hash === '#projects';
+    const onSkills = hash === '#skills';
+    const onContact = hash === '#contact';
+    const onHome = !(onAbout || onProjects || onSkills || onContact || Boolean(activeDetail));
+
+    let currentTab = 'home';
+    if (onAbout) currentTab = 'about';
+    else if (onProjects || Boolean(activeDetail)) currentTab = 'projects';
+    else if (onSkills) currentTab = 'skills';
+    else if (onContact) currentTab = 'contact';
+
+    document.body.classList.toggle('is-home', onHome);
+    updateActiveNav(currentTab);
+
+    document.getElementById('home-view').hidden = !onHome;
+    document.getElementById('about-view').hidden = !onAbout;
+    document.getElementById('skills-view').hidden = !onSkills;
+    document.getElementById('contact-view').hidden = !onContact;
     document.getElementById('projects-view').hidden = !onProjects;
-    const target = !onProjects && location.hash && document.querySelector(location.hash);
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    document.getElementById('project-detail-view').hidden = !activeDetail;
+
+    detailSections.forEach(sec => {
+      sec.hidden = sec !== activeDetail;
+      if (sec === activeDetail) {
+        const sheet = sec.querySelector('.bp-sheet');
+        if (sheet) {
+          sheet.style.animation = 'none';
+          sheet.offsetHeight;
+          sheet.style.animation = '';
+        }
+      }
+    });
+
+    scrollToTopNow();
   }
   addEventListener('hashchange', showView);
+  addEventListener('load', scrollToTopNow);
   showView();
 </script>
 </body>
